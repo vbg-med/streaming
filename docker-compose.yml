@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  streamflow:
+    build: .
+    container_name: streamflow-app
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./src/uploads:/app/src/uploads
+      - ./src/streams:/app/src/streams
+    restart: always
+    environment:
+      - NODE_ENV=production
+      - NEXT_TELEMETRY_DISABLED=1

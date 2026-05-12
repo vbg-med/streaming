@@ -1,0 +1,12 @@
+node_modules
+.next
+src/uploads/*
+src/streams/*
+!src/uploads/metadata.json
+.git
+.env
+.env.local
+README.md
+docker-compose.yml
+Dockerfile
+.dockerignore
