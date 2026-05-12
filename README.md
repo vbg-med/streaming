@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# StreamFlow - Adaptive Video Streaming Platform
 
-## Getting Started
+StreamFlow is a high-performance, local-storage-based adaptive video streaming platform built with Next.js 16, Node.js, and FFmpeg. It handles the entire lifecycle of a video—from upload and multi-bitrate transcoding to secure HLS delivery with a premium custom player.
 
-First, run the development server:
+## 🚀 Features
+
+-   **Adaptive Bitrate Streaming**: Automatically transcodes videos into HLS (360p, 480p, 720p) for smooth playback on any network.
+-   **Custom Video Player**: A premium, custom-built UI using HLS.js, featuring:
+    -   Professional seek bar with **Buffer Visualization**.
+    -   **Scrub Previews**: Thumbnail seeking powered by automated sprite sheet generation.
+    -   Adaptive Quality Selector (Manual & Auto modes).
+-   **Advanced Transcoding Pipeline**:
+    -   Automated thumbnail and sprite sheet generation.
+    -   Duration and resolution metadata extraction.
+    -   Optimized background processing using FFmpeg.
+-   **Modern UI/UX**:
+    -   Beautiful Dark/Light mode support with **Magic UI Animated Transitions**.
+    -   Responsive design with Tailwind CSS.
+    -   Drag-and-drop video upload zone.
+-   **Docker Ready**: Fully containerized with Docker and Docker Compose for easy deployment.
+
+## 🛠️ Tech Stack
+
+-   **Frontend**: Next.js 16 (App Router), React, Tailwind CSS, Lucide React, Magic UI.
+-   **State Management**: MobX (MobX-React-Lite).
+-   **Processing**: FFmpeg (via `ffmpeg-static` and `execa`).
+-   **Storage**: Local Filesystem (buffered stream uploads).
+-   **Streaming**: HLS.js.
+
+## 📦 Getting Started
+
+### Prerequisites
+
+-   Node.js 20+
+-   Docker (optional, for containerized deployment)
+-   FFmpeg (installed on system if not using Docker)
+
+### Local Development
+
+1.  **Clone the repository**:
+    ```bash
+    git clone <your-repo-url>
+    cd streaming
+    ```
+
+2.  **Install dependencies**:
+    ```bash
+    npm install
+    ```
+
+3.  **Run the development server**:
+    ```bash
+    npm run dev
+    ```
+    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+### Docker Deployment (Recommended)
+
+The easiest way to run StreamFlow is using Docker Compose, which handles all dependencies (including FFmpeg) and persistent volumes.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+docker-compose up --build -d
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Your videos and segments will be persisted in the `src/uploads` and `src/streams` directories on your host machine.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 📂 Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+-   `src/app/api/upload`: Handles video uploads and triggers transcoding.
+-   `src/app/api/stream`: Securely serves HLS playlists and segments.
+-   `src/lib/transcoder.ts`: Core FFmpeg processing logic.
+-   `src/components/VideoPlayer.tsx`: Custom HLS player implementation.
+-   `src/stores/VideoStore.ts`: Centralized MobX state management.
 
-## Learn More
+## 📜 License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT &copy; 2026 StreamFlow Architecture.
